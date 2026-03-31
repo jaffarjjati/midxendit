@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Midtrans vs Xendit — Payment Gateway Comparison</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0d0d0f;
+        --surface: #141416;
+        --surface2: #1c1c1f;
+        --border: #2a2a2e;
+        --mid-color: #e8624a;
+        --xen-color: #4d9de0;
+        --accent: #f0c55a;
+        --text: #e8e8ec;
+        --muted: #7a7a85;
+        --green: #4ecb71;
+        --red: #e85a5a;
+        --tag-bg: #232328;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .hero {
+        padding: 64px 48px 48px;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        left: -80px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(232, 98, 74, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(77, 157, 224, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-label {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(32px, 5vw, 56px);
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: 12px;
+      }
+      .hero h1 .mid {
+        color: var(--mid-color);
+      }
+      .hero h1 .xen {
+        color: var(--xen-color);
+      }
+      .hero-sub {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 600px;
+        margin-bottom: 28px;
+      }
+      .hero-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        background: var(--tag-bg);
+        border: 1px solid var(--border);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-family: "DM Mono", monospace;
+        color: var(--muted);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 48px;
+      }
+
+      /* Section headers */
+      .section {
+        padding: 48px 0 0;
+      }
+      .section-title {
+        font-family: "Syne", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .section-heading {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 28px;
+      }
+
+      /* Identity cards */
+      .identity-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 0;
+      }
+      .id-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+      }
+      .id-card.mid {
+        border-top: 3px solid var(--mid-color);
+      }
+      .id-card.xen {
+        border-top: 3px solid var(--xen-color);
+      }
+      .id-name {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .id-card.mid .id-name {
+        color: var(--mid-color);
+      }
+      .id-card.xen .id-name {
+        color: var(--xen-color);
+      }
+      .id-desc {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-bottom: 16px;
+        line-height: 1.5;
+      }
+      .id-stat {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+      }
+      .stat-val {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .stat-lbl {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* Big comparison table */
+      .comp-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 0;
+      }
+      .comp-table th {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 2px solid var(--border);
+        color: var(--muted);
+      }
+      .comp-table th.col-mid {
+        color: var(--mid-color);
+      }
+      .comp-table th.col-xen {
+        color: var(--xen-color);
+      }
+      .comp-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        font-size: 13.5px;
+      }
+      .comp-table tr:last-child td {
+        border-bottom: none;
+      }
+      .comp-table .cat-row td {
+        background: var(--surface2);
+        font-family: "Syne", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        padding: 8px 16px;
+      }
+      .comp-table .col-label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .comp-table .col-mid-val {
+        color: var(--text);
+      }
+      .comp-table .col-xen-val {
+        color: var(--text);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-family: "DM Mono", monospace;
+        font-weight: 500;
+      }
+      .badge-green {
+        background: rgba(78, 203, 113, 0.15);
+        color: var(--green);
+      }
+      .badge-red {
+        background: rgba(232, 90, 90, 0.15);
+        color: var(--red);
+      }
+      .badge-yellow {
+        background: rgba(240, 197, 90, 0.15);
+        color: var(--accent);
+      }
+      .badge-mid {
+        background: rgba(232, 98, 74, 0.15);
+        color: var(--mid-color);
+      }
+      .badge-xen {
+        background: rgba(77, 157, 224, 0.15);
+        color: var(--xen-color);
+      }
+
+      /* Pricing blocks */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .pricing-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .pricing-header {
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+      }
+      .pricing-header .name {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .pricing-card.mid .pricing-header {
+        background: rgba(232, 98, 74, 0.08);
+      }
+      .pricing-card.xen .pricing-header {
+        background: rgba(77, 157, 224, 0.08);
+      }
+      .pricing-card.mid .name {
+        color: var(--mid-color);
+      }
+      .pricing-card.xen .name {
+        color: var(--xen-color);
+      }
+      .pricing-rows {
+        padding: 0;
+      }
+      .pricing-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .pricing-row:last-child {
+        border-bottom: none;
+      }
+      .pricing-method {
+        color: var(--muted);
+      }
+      .pricing-fee {
+        font-family: "DM Mono", monospace;
+        font-size: 12.5px;
+        color: var(--text);
+      }
+
+      /* Score cards */
+      .score-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .score-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+      }
+      .score-label {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 12px;
+        font-family: "DM Mono", monospace;
+        letter-spacing: 1px;
+      }
+      .score-bars {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: flex-end;
+        height: 50px;
+      }
+      .score-bar-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+      .score-bar {
+        width: 22px;
+        border-radius: 3px 3px 0 0;
+        position: relative;
+      }
+      .score-bar.mid-bar {
+        background: var(--mid-color);
+      }
+      .score-bar.xen-bar {
+        background: var(--xen-color);
+      }
+      .score-num {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      /* Verdict */
+      .verdict-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 32px;
+        margin-top: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+      .verdict-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--mid-color), var(--xen-color));
+      }
+      .verdict-title {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+      .verdict-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .verdict-item h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .verdict-item.mid h4 {
+        color: var(--mid-color);
+      }
+      .verdict-item.xen h4 {
+        color: var(--xen-color);
+      }
+      .verdict-item p {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* Subscription callout */
+      .callout {
+        background: linear-gradient(
+          135deg,
+          rgba(240, 197, 90, 0.08),
+          rgba(240, 197, 90, 0.03)
+        );
+        border: 1px solid rgba(240, 197, 90, 0.25);
+        border-radius: 12px;
+        padding: 24px 28px;
+        margin-top: 28px;
+      }
+      .callout-title {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      .callout p {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .callout strong {
+        color: var(--text);
+      }
+
+      /* Flow diagram via simple CSS */
+      .flow-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 0;
+      }
+      .flow-steps {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .flow-step {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 16px;
+        text-align: center;
+        min-width: 110px;
+        font-size: 12px;
+      }
+      .flow-step .step-n {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .flow-step .step-t {
+        font-weight: 500;
+        color: var(--text);
+      }
+      .flow-arrow {
+        color: var(--muted);
+        font-size: 18px;
+        padding: 0 6px;
+      }
+
+      /* Divider */
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 48px 0 0;
+      }
+
+      /* Checklist style */
+      .check-list {
+        list-style: none;
+      }
+      .check-list li {
+        padding: 5px 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .check-list li::before {
+        content: "✓";
+        color: var(--green);
+        font-size: 12px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .check-list li.warn::before {
+        content: "△";
+        color: var(--accent);
+      }
+      .check-list li.bad::before {
+        content: "✕";
+        color: var(--red);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding: 24px 48px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        font-family: "DM Mono", monospace;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      @media (max-width: 700px) {
+        .hero {
+          padding: 32px 24px;
+        }
+        .container {
+          padding: 0 24px;
+        }
+        .identity-grid,
+        .pricing-grid,
+        .two-col,
+        .score-grid,
+        .verdict-grid {
+          grid-template-columns: 1fr;
+        }
+        .score-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div style="max-width: 1100px; margin: 0 auto">
+        <div class="hero-label">Payment Gateway Research — Indonesia 2025</div>
+        <h1>
+          <span class="mid">Midtrans</span> vs <span class="xen">Xendit</span>
+        </h1>
+        <p class="hero-sub">
+          Comprehensive comparison for MVP products planning subscription-based
+          billing in Indonesia.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">Pricing</span>
+          <span class="tag">Subscription/Recurring</span>
+          <span class="tag">Security & Fraud</span>
+          <span class="tag">Data Handling</span>
+          <span class="tag">Licensing</span>
+          <span class="tag">Developer Setup</span>
+          <span class="tag">MVP Context</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Identity -->
+      <div class="section">
+        <div class="section-title">Overview</div>
+        <div class="section-heading">Who Are They?</div>
+        <div class="identity-grid">
+          <div class="id-card mid">
+            <div class="id-name">Midtrans</div>
+            <div class="id-desc">
+              Part of GoTo Group (Gojek + Tokopedia ecosystem). Originally
+              Veritrans, now the most widely used gateway in Indonesia. Strong
+              GoPay integration is exclusive to Midtrans. IDR-only,
+              Indonesia-only.
+            </div>
+            <div class="id-stat">
+              <div class="stat-item">
+                <div class="stat-val">500K+</div>
+                <div class="stat-lbl">Active Merchants</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">20M+</div>
+                <div class="stat-lbl">Transactions/Month</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">24+</div>
+                <div class="stat-lbl">Payment Methods</div>
+              </div>
+            </div>
+          </div>
+          <div class="id-card xen">
+            <div class="id-name">Xendit</div>
+            <div class="id-desc">
+              Southeast Asia fintech unicorn. Built for regional scale —
+              Indonesia, Philippines, Malaysia, Singapore, Vietnam.
+              Developer-first approach with multi-currency support and strong
+              recurring billing from the start.
+            </div>
+            <div class="id-stat">
+              <div class="stat-item">
+                <div class="stat-val">100+</div>
+                <div class="stat-lbl">Payment Methods</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">7</div>
+                <div class="stat-lbl">Countries</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">450+</div>
+                <div class="stat-lbl">Disbursement Banks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- How it works -->
+      <div class="section">
+        <div class="section-title">Architecture</div>
+        <div class="section-heading">How It Works</div>
+        <div class="flow-wrap">
+          <div
+            style="font-size: 13px; color: var(--muted); margin-bottom: 20px"
+          >
+            General payment flow (both gateways follow the same principle):
+          </div>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="step-n">01</div>
+              <div class="step-t">Customer Checkout</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="step-n">02</div>
+              <div class="step-t">Your App API Call</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="step-n">03</div>
+              <div class="step-t">Gateway Hosted UI / API</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="step-n">04</div>
+              <div class="step-t">Bank / E-Wallet</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="step-n">05</div>
+              <div class="step-t">Webhook Callback</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="step-n">06</div>
+              <div class="step-t">Settlement to Merchant</div>
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: 24px;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 16px;
+            "
+          >
+            <div>
+              <div
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-size: 13px;
+                  font-weight: 700;
+                  color: var(--mid-color);
+                  margin-bottom: 8px;
+                "
+              >
+                Midtrans Integration Modes
+              </div>
+              <ul class="check-list">
+                <li>
+                  <strong>Snap</strong> — Hosted pop-up checkout (fastest to
+                  integrate)
+                </li>
+                <li>
+                  <strong>Core API</strong> — Full custom UI, maximum control
+                </li>
+                <li>
+                  <strong>Payment Link</strong> — No-code, dashboard-only, zero
+                  dev work
+                </li>
+                <li>
+                  <strong>CMS Plugins</strong> — WooCommerce, Shopify, Magento,
+                  etc.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-size: 13px;
+                  font-weight: 700;
+                  color: var(--xen-color);
+                  margin-bottom: 8px;
+                "
+              >
+                Xendit Integration Modes
+              </div>
+              <ul class="check-list">
+                <li>
+                  <strong>Invoice/Payment Links</strong> — No-code, dashboard or
+                  API
+                </li>
+                <li><strong>Checkout</strong> — Hosted checkout page</li>
+                <li><strong>API/SDK</strong> — Full custom integration</li>
+                <li>
+                  <strong>Plugins</strong> — WooCommerce, Magento, Shopify
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Setup Ease -->
+      <div class="section">
+        <div class="section-title">Developer Experience</div>
+        <div class="section-heading">Setup & Ease of Integration</div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="width: 25%">Aspect</th>
+              <th class="col-mid" style="width: 37.5%">🟠 Midtrans</th>
+              <th class="col-xen" style="width: 37.5%">🔵 Xendit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cat-row">
+              <td colspan="3">Registration & Onboarding</td>
+            </tr>
+            <tr>
+              <td class="col-label">Account Signup</td>
+              <td>
+                Free, online. Sandbox available immediately after sign-up with
+                no document required.
+              </td>
+              <td>
+                Free, online. Sandbox available immediately. Account
+                verification required for production.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">KYC / Documents</td>
+              <td>
+                Required for production activation. Business documents, NPWP,
+                NIB. Can take 1–3 business days.
+              </td>
+              <td>
+                Required for production. Similar docs: KTP, NPWP, business
+                license. Response usually within 1–2 days.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Sandbox</td>
+              <td><span class="badge badge-green">✓ Instant</span></td>
+              <td><span class="badge badge-green">✓ Instant</span></td>
+            </tr>
+            <tr class="cat-row">
+              <td colspan="3">Technical Integration</td>
+            </tr>
+            <tr>
+              <td class="col-label">Documentation</td>
+              <td>
+                Excellent. Highly praised by developers. docs.midtrans.com is
+                very clear with code samples in multiple languages.
+              </td>
+              <td>
+                Very good. docs.xendit.co. Multi-language SDK (JS, Python, PHP,
+                Go, Ruby). Slightly more modern feel.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Quickest Path</td>
+              <td>
+                Payment Link from dashboard — no code at all. Snap integration:
+                ~2–4 hours for a developer.
+              </td>
+              <td>
+                Payment Link from dashboard — no code. Invoice API: ~2–4 hours.
+                Slightly more batteries-included for subscriptions.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Official SDKs</td>
+              <td>Node.js, PHP, Python, Go, Ruby, Java</td>
+              <td>
+                Node.js, PHP, Python, Go, Ruby — plus official mobile SDKs
+                (Android/iOS)
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">CMS Plugins</td>
+              <td>
+                WooCommerce, Magento, Shopify, WHMCS, PrestaShop, OpenCart
+              </td>
+              <td>
+                WooCommerce, Magento, Shopify (with native subscription plugin)
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Reputation (community)</td>
+              <td>
+                <span class="badge badge-mid">Best Docs in ID</span> Strong
+                reputation among Indonesian devs
+              </td>
+              <td>
+                <span class="badge badge-xen">Developer-First</span> Praised for
+                responsiveness, plugin support
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Subscription -->
+      <div class="section">
+        <div class="section-title">Critical for Your Product</div>
+        <div class="section-heading">Subscription / Recurring Billing</div>
+        <div class="two-col">
+          <div class="id-card mid">
+            <div
+              id-name
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-weight: 700;
+                color: var(--mid-color);
+                font-size: 15px;
+                margin-bottom: 12px;
+              "
+            >
+              Midtrans Recurring
+            </div>
+            <ul class="check-list">
+              <li>Subscription API via Core API (server-triggered)</li>
+              <li>Supports Credit Card (tokenized) and GoPay Tokenization</li>
+              <li>One-click / Two-click token saving for cards</li>
+              <li>Custom intervals, start dates, retry on failure</li>
+              <li class="warn">
+                Requires special "recurring MID" from acquiring bank — you need
+                to contact Midtrans activation team to enable it in production
+              </li>
+              <li class="warn">
+                E-wallets (GoPay only via tokenization) — limited to credit card
+                + GoPay for auto-charge
+              </li>
+              <li class="bad">
+                DANA, OVO, ShopeePay — NOT available for auto-recurring;
+                customer must pay manually each cycle
+              </li>
+            </ul>
+          </div>
+          <div class="id-card xen">
+            <div
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-weight: 700;
+                color: var(--xen-color);
+                font-size: 15px;
+                margin-bottom: 12px;
+              "
+            >
+              Xendit Recurring
+            </div>
+            <ul class="check-list">
+              <li>Dedicated Subscription product — first-class feature</li>
+              <li>Supports Credit/Debit cards, Direct Debit, AND e-wallets</li>
+              <li>OVO, DANA, ShopeePay, LinkAja, Jenius supported for recurring!</li>
+              <li>Claimed first in SEA to do real recurring with e-wallets</li>
+              <li>
+                Customer links payment method once — auto-charged every cycle
+              </li>
+              <li>Customizable anchor date, amount, interval, retry logic</li>
+              <li>Automated failed-payment notifications to customers</li>
+              <li class="warn">
+                Subscription product has an extra fee: ~Rp 4,500–5,000/active
+                subscription/month (on top of transaction fee)
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <div class="callout-title">
+            ⭐ Verdict for MVP Subscription Product
+          </div>
+          <p>
+            <strong>Xendit wins for subscriptions</strong> — significantly
+            broader support for recurring via e-wallets (OVO, DANA, etc.), which
+            is critical because most Indonesian users don't have credit cards.
+            Midtrans recurring is limited to cards + GoPay only, and requires
+            extra activation steps. If subscriptions are your core model,
+            Xendit's dedicated Subscription product is the better fit. The extra
+            ~Rp 5K/active sub/month is a fair trade for the automation and
+            coverage. Midtrans is still viable if most of your users pay by
+            credit card.
+          </p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Pricing -->
+      <div class="section">
+        <div class="section-title">Costs</div>
+        <div class="section-heading">Pricing (Indonesia, IDR)</div>
+        <div class="pricing-grid">
+          <div class="pricing-card mid">
+            <div class="pricing-header">
+              <span class="name">Midtrans</span>
+              <span class="badge badge-green">No Setup Fee</span>
+            </div>
+            <div class="pricing-rows">
+              <div class="pricing-row">
+                <span class="pricing-method"
+                  >Virtual Account (Bank Transfer)</span
+                ><span class="pricing-fee">Rp 4,000 flat</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">QRIS</span
+                ><span class="pricing-fee">0.7% MDR</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Credit Card</span
+                ><span class="pricing-fee">2.9% + Rp 2,000</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">GoPay</span
+                ><span class="pricing-fee">~2% MDR</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">ShopeePay</span
+                ><span class="pricing-fee">2% (Retail)</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Alfamart / Indomaret</span
+                ><span class="pricing-fee">Custom (contact sales)</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Subscription / Recurring</span
+                ><span class="pricing-fee">No extra fee (only txn fee)</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Monthly / Setup Fee</span
+                ><span class="pricing-fee" style="color: var(--green)"
+                  >Rp 0</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="pricing-card xen">
+            <div class="pricing-header">
+              <span class="name">Xendit</span>
+              <span class="badge badge-green">No Setup Fee</span>
+            </div>
+            <div class="pricing-rows">
+              <div class="pricing-row">
+                <span class="pricing-method"
+                  >Virtual Account (Bank Transfer)</span
+                ><span class="pricing-fee">Rp 4,000–5,500 flat</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">QRIS</span
+                ><span class="pricing-fee">0.7% + Rp 250–300</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Credit Card (domestic)</span
+                ><span class="pricing-fee">~3% + Rp 800</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">OVO / DANA / LinkAja / Jenius</span
+                ><span class="pricing-fee">1.5% – 3.18%</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">ShopeePay</span
+                ><span class="pricing-fee">2% (Retail)</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Alfamart / Indomaret</span
+                ><span class="pricing-fee">~1.73%</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Subscription product fee</span
+                ><span class="pricing-fee" style="color: var(--accent)"
+                  >~Rp 2,500/active sub/month</span
+                >
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-method">Monthly / Setup Fee</span
+                ><span class="pricing-fee" style="color: var(--green)"
+                  >Rp 0</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 12px;
+            padding: 14px 18px;
+            background: var(--surface2);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--muted);
+          "
+        >
+          ⚠ All fees are subject to 11% VAT (PPN). Fees are deducted
+          automatically at settlement — you don't pay upfront. Rates above are
+          standard; volume-based discounts available by contacting sales.
+          Gaming/digital content merchants may have different rates.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Security & Fraud -->
+      <div class="section">
+        <div class="section-title">Trust & Safety</div>
+        <div class="section-heading">Security & Fraud Prevention</div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="width: 25%">Standard / Feature</th>
+              <th class="col-mid">🟠 Midtrans</th>
+              <th class="col-xen">🔵 Xendit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-label">PCI-DSS</td>
+              <td>
+                <span class="badge badge-green">Level 1</span> — Highest level.
+                Card data never touches your servers.
+              </td>
+              <td>
+                <span class="badge badge-green">Certified</span> — PCI-DSS
+                compliant. Card data handled by Xendit, not merchant.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">ISO/IEC 27001</td>
+              <td>
+                <span class="badge badge-green">Certified</span> — Information
+                Security Management System
+              </td>
+              <td>
+                Not publicly stated. Likely compliant (required for BI license)
+                but not prominently advertised.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Data Encryption</td>
+              <td>AES-256 for all sensitive data at rest and in transit.</td>
+              <td>
+                TLS/SSL in transit; encrypted storage. Sensitive data sent
+                directly to Xendit (not through merchant server).
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">3D Secure (3DS)</td>
+              <td>
+                <span class="badge badge-green">✓</span> Supported for credit
+                card transactions
+              </td>
+              <td>
+                <span class="badge badge-green">✓</span> Supported. Plus
+                built-in fraud filters reduce friction for legit buyers.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Fraud Detection Engine</td>
+              <td>
+                <strong>Aegis</strong> — AI + machine learning + rule-based
+                system. Prevents ~IDR 15 Billion fraudulent transactions/week.
+              </td>
+              <td>
+                <strong>In-house fraud detection</strong> — automated filters,
+                real-time scoring, claims up to 30% higher card acceptance rates
+                by reducing false declines.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Chargeback Handling</td>
+              <td>
+                Merchant handles dispute via Midtrans dashboard. Support team
+                assists.
+              </td>
+              <td>
+                Returns fee % on refunded card payments. Chargeback tools
+                built-in.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Your Server Exposure</td>
+              <td>
+                Payment data goes directly to Midtrans (Snap/Core API). Your
+                server only handles order creation & webhook.
+              </td>
+              <td>
+                Sensitive data sent directly to Xendit. Your server doesn't
+                handle raw card data.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Data Handling -->
+      <div class="section">
+        <div class="section-title">Privacy & Compliance</div>
+        <div class="section-heading">Data Handling</div>
+        <div class="two-col">
+          <div class="id-card mid">
+            <div
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-weight: 700;
+                color: var(--mid-color);
+                font-size: 15px;
+                margin-bottom: 12px;
+              "
+            >
+              Midtrans Data Policy
+            </div>
+            <ul class="check-list">
+              <li>Data stored in Indonesia (GoTo Group infrastructure)</li>
+              <li>Registered with Kominfo as Electronic System Provider</li>
+              <li>Complies with Indonesian PDP Law (UU PDP 2022)</li>
+              <li>
+                Privacy policy covers data retention, deletion upon request
+              </li>
+              <li>
+                Merchant receives tokenized card data only — never raw card
+                numbers
+              </li>
+              <li class="warn">
+                Being part of GoTo ecosystem means data could theoretically be
+                used for GoTo-wide analytics (check TOS)
+              </li>
+            </ul>
+          </div>
+          <div class="id-card xen">
+            <div
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-weight: 700;
+                color: var(--xen-color);
+                font-size: 15px;
+                margin-bottom: 12px;
+              "
+            >
+              Xendit Data Policy
+            </div>
+            <ul class="check-list">
+              <li>Headquartered in Indonesia; regional operations in SEA</li>
+              <li>Data processed per country regulations</li>
+              <li>
+                Complies with Indonesian PDP Law and similar laws per country
+              </li>
+              <li>
+                Sensitive data sent directly to Xendit servers — not through
+                merchant
+              </li>
+              <li>Privacy policy covers data minimization principles</li>
+              <li class="warn">
+                Multi-country operation means data may be processed outside
+                Indonesia for international transactions (GDPR-aware for SEA
+                standards)
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 12px;
+            padding: 14px 18px;
+            background: var(--surface2);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--muted);
+          "
+        >
+          💡 For an MVP, neither will require you to sign a DPA separately by
+          default. Both follow opt-in models where customer consent is obtained
+          during payment. Your obligation is to disclose in your own Privacy
+          Policy that you use a third-party payment processor.
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- License -->
+      <div class="section">
+        <div class="section-title">Regulatory</div>
+        <div class="section-heading">Licenses & Compliance</div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="width: 30%">License</th>
+              <th class="col-mid">🟠 Midtrans</th>
+              <th class="col-xen">🔵 Xendit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-label">Bank Indonesia License</td>
+              <td>
+                <span class="badge badge-green">✓ Licensed since 2018</span> —
+                Payment System Operator (PJP)
+              </td>
+              <td>
+                <span class="badge badge-green">✓ Licensed</span> — Payment
+                System Operator (PJP) under BI Regulation 23/6/2021
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Kominfo Registration</td>
+              <td>
+                <span class="badge badge-green">✓ Registered</span> as
+                Electronic System Provider (PSE)
+              </td>
+              <td>
+                <span class="badge badge-green">✓ Registered</span> as
+                Electronic System Provider (PSE)
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Philippines (BSP)</td>
+              <td>Not applicable (Indonesia-only)</td>
+              <td>
+                <span class="badge badge-green">✓ Licensed</span> — Remittance &
+                Transfer Co., VASP
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Singapore (MAS)</td>
+              <td>Not applicable</td>
+              <td>
+                <span class="badge badge-green">✓ Licensed</span> — Major
+                Payment Institution
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Malaysia (BNM)</td>
+              <td>Not applicable</td>
+              <td>
+                <span class="badge badge-green">✓ Licensed</span> — Merchant
+                Acquiring Services
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Summary</td>
+              <td>
+                Fully compliant for Indonesia. Strong regulatory standing within
+                GoTo Group.
+              </td>
+              <td>
+                Fully compliant for Indonesia + regional SEA licenses. Better if
+                you plan to expand outside Indonesia later.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Payment Methods Comparison -->
+      <div class="section">
+        <div class="section-title">Coverage</div>
+        <div class="section-heading">
+          Payment Methods Available in Indonesia
+        </div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="width: 25%">Category</th>
+              <th class="col-mid">🟠 Midtrans</th>
+              <th class="col-xen">🔵 Xendit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-label">Virtual Accounts</td>
+              <td>BCA, BNI, BRI, Mandiri, Permata, BSI, others</td>
+              <td>
+                BCA, BNI, BRI, Mandiri, Permata, BTN, CIMB, NOBU + 140+ banks
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">E-Wallets</td>
+              <td>
+                GoPay (exclusive deeplink), ShopeePay, OVO, DANA, LinkAja, QRIS
+              </td>
+              <td>OVO, DANA, ShopeePay, LinkAja, Jenius, GoPay (via QRIS), QRIS</td>
+            </tr>
+            <tr>
+              <td class="col-label">Credit / Debit Cards</td>
+              <td>
+                Visa, Mastercard, JCB, Amex — all Indonesian + foreign banks
+              </td>
+              <td>
+                Visa, Mastercard, JCB, Amex — up to 30% better acceptance rate
+                claimed
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">Over-the-Counter (Cash)</td>
+              <td>Indomaret, Alfamart</td>
+              <td>Alfamart, Alfamidi, 7-Eleven — 12,000+ outlets</td>
+            </tr>
+            <tr>
+              <td class="col-label">BNPL / PayLater</td>
+              <td>Akulaku, Kredivo</td>
+              <td>Kredivo, Akulaku, Indodana, Billease</td>
+            </tr>
+            <tr>
+              <td class="col-label">Direct Debit</td>
+              <td>Limited</td>
+              <td>
+                <span class="badge badge-green">Strong</span> — BRI, BNI,
+                Mandiri, BCA (pull payments from bank account)
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">International Cards</td>
+              <td>All Visa/MC/Amex issued by foreign banks</td>
+              <td>
+                International cards: 4% + Rp 800; broader multi-currency support
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">GoPay Exclusive</td>
+              <td>
+                <span class="badge badge-mid">✓ Exclusive</span> — Deeplink &
+                GoPay Tokenization only via Midtrans
+              </td>
+              <td>GoPay only available through QRIS — no tokenization</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Score summary -->
+      <div class="section">
+        <div class="section-title">At a Glance</div>
+        <div class="section-heading">Category Scores (Editor's Assessment)</div>
+        <div class="score-grid">
+          <div class="score-card">
+            <div class="score-label">SETUP EASE</div>
+            <div class="score-bars">
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--mid-color)">8</div>
+                <div class="score-bar mid-bar" style="height: 40px"></div>
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--xen-color)">8</div>
+                <div class="score-bar xen-bar" style="height: 40px"></div>
+              </div>
+            </div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 8px">
+              Tie — both excellent
+            </div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">SUBSCRIPTION</div>
+            <div class="score-bars">
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--mid-color)">6</div>
+                <div class="score-bar mid-bar" style="height: 30px"></div>
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--xen-color)">9</div>
+                <div class="score-bar xen-bar" style="height: 45px"></div>
+              </div>
+            </div>
+            <div
+              style="font-size: 11px; color: var(--xen-color); margin-top: 8px"
+            >
+              Xendit wins clearly
+            </div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">SECURITY</div>
+            <div class="score-bars">
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--mid-color)">9</div>
+                <div class="score-bar mid-bar" style="height: 45px"></div>
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--xen-color)">8</div>
+                <div class="score-bar xen-bar" style="height: 40px"></div>
+              </div>
+            </div>
+            <div
+              style="font-size: 11px; color: var(--mid-color); margin-top: 8px"
+            >
+              Midtrans edge (ISO 27001)
+            </div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">MVP PRICING</div>
+            <div class="score-bars">
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--mid-color)">9</div>
+                <div class="score-bar mid-bar" style="height: 45px"></div>
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-num" style="color: var(--xen-color)">8</div>
+                <div class="score-bar xen-bar" style="height: 40px"></div>
+              </div>
+            </div>
+            <div
+              style="font-size: 11px; color: var(--mid-color); margin-top: 8px"
+            >
+              Midtrans slightly cheaper at low vol
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Final Verdict -->
+      <div class="section" style="padding-bottom: 64px">
+        <div class="section-title">Recommendation</div>
+        <div class="section-heading">Final Verdict for Your MVP</div>
+        <div class="verdict-box">
+          <div class="verdict-title">
+            For a Subscription-Based MVP in Indonesia
+          </div>
+          <div class="verdict-grid">
+            <div class="verdict-item mid">
+              <h4>🟠 Choose Midtrans if…</h4>
+              <p>
+                Your users primarily pay by credit card or GoPay. You want the
+                best-in-class docs and broadest ecosystem integration (GoTo).
+                Your subscription volume is low and you want to avoid Xendit's
+                per-active-subscription fee. You need ISO 27001 compliance
+                explicitly stated. You're only targeting Indonesia with no plans
+                to expand SEA.
+              </p>
+            </div>
+            <div class="verdict-item xen">
+              <h4>🔵 Choose Xendit if…</h4>
+              <p>
+                Subscription/recurring is your core model. You need to
+                auto-charge e-wallet users (OVO, DANA, ShopeePay) — this alone
+                is a strong reason to choose Xendit for Indonesia's payment
+                landscape. You might expand to Philippines, Malaysia, or
+                elsewhere. You want built-in retry logic, webhook reliability,
+                and subscription-specific tooling out of the box.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top: 16px">
+          <div class="callout-title">
+            💡 Our Recommendation: Start with Xendit
+          </div>
+          <p>
+            For an <strong>MVP subscription product in Indonesia</strong>,
+            Xendit is the stronger choice. Indonesia's low credit card
+            penetration means a large portion of your potential subscribers will
+            want to pay via OVO, DANA, or ShopeePay — and
+            <strong
+              >Xendit is the only gateway that supports true auto-recurring for
+              these e-wallets</strong
+            >. The extra Rp 2,500/active subscription/month is minimal overhead
+            for the automation you gain. Both gateways have no setup fees,
+            sandbox environments, and comparable developer experience — so you
+            can prototype with either. But for subscriptions at scale, Xendit's
+            architecture is better aligned to your use case.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span
+        >Research compiled March 2026 — based on official Midtrans & Xendit
+        documentation + public sources</span
+      >
+      <span>For MVP · Subscription Context · Indonesia Market</span>
+    </footer>
+  </body>
+</html>
